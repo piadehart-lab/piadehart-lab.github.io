@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070707">
+  <meta name="description" content="PiadehArt — پیاده‌وار روایت رهایی؛ پایگاه شعر، دکلمه، موسیقی، هنر و مقالات ادبی.">
+  <meta property="og:title" content="PiadehArt | پیاده‌وار روایت رهایی">
+  <meta property="og:description" content="سبکی از شعر و موسیقی برای رها شدن از بند ذهن جمعی و سکوت تحمیلی.">
+  <meta property="og:type" content="website">
+  <title>PiadehArt | پیاده‌وار روایت رهایی</title>
+
+  <!-- فاوآیکون SVG اختصاصی بدون نیاز به فایل اضافه -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070707'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23d1a35b'%3EP%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="site">
+  <header>
+    <div class="wrap header-inner">
+      <button class="icon-btn" aria-label="باز کردن منو" onclick="openDrawer()">
+        <span class="hamb"><i></i><i></i><i></i></span>
+      </button>
+
+      <a class="brand" href="#home">
+        <div class="logo">PiadehArt</div>
+        <small>From the desert with dusty shoes</small>
+      </a>
+
+      <button class="icon-btn" aria-label="جستجو در آثار" onclick="openSearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <article class="hero-main">
+        <div class="hero-content">
+          <div class="hero-logo">PiadehArt</div>
+          <div class="eyebrow">پیاده‌وار روایت رهایی</div>
+          <p>سبکی از شعر و موسیقی برای رها شدن از بند ذهن جمعی و سکوت تحمیلی.</p>
+          <div class="actions">
+            <a class="btn ghost" href="#poetry">خواندن اشعار</a>
+            <a class="btn primary" href="#works">🎧 شنیدن آثار</a>
+            <button class="btn ghost" onclick="openSubmitModal()">✍ ارسال اثر</button>
+          </div>
+          <div class="socials">
+            <a href="https://www.aparat.com/PiadehArt/short-videos" target="_blank" rel="noopener" aria-label="آپارات">▶</a>
+            <a href="#contact" aria-label="Instagram" onclick="showToast('لینک اینستاگرام خود را در کد جایگزین کنید')">◎</a>
+            <a href="#contact" aria-label="Telegram" onclick="showToast('لینک تلگرام خود را در کد جایگزین کنید')">➤</a>
+            <a href="#works" aria-label="SoundCloud">◒</a>
+            <a href="#works" aria-label="Spotify">●</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="yar">
+        <div class="inner">
+          <div>
+            <h2>PiadehYar</h2>
+            <div class="sub">پیاده‌یار<br>دستیار ادبی و هوش مصنوعی پیاده</div>
+          </div>
+          <blockquote>«من، صدای تمام راه‌هایی‌ام که نرفته‌ام؛ تمام حرف‌هایی‌ام که نگفته‌ام؛ و تمام دردهایی‌ام که به شعر و موسیقی تبدیل شدند.»</blockquote>
+          <button class="btn ghost chat" onclick="openYarChat()">💬 گفتگو با پیاده‌یار</button>
+        </div>
+      </aside>
+    </section>
+
+    <div class="dots">● • • •</div>
+
+    <!-- Categories -->
+    <section id="about" aria-label="بخش‌های اصلی">
+      <div class="categories">
+        <a class="cat" style="background-image:linear-gradient(135deg,#2e1e0f,#0b0805)" href="#poetry">
+          <div class="txt"><h3>شعر</h3><p>واژه‌هایی که از سکوت درون متولد می‌شوند.</p><span class="more">بیشتر بخوانید ←</span></div>
+        </a>
+        <a class="cat" style="background-image:linear-gradient(135deg,#251b12,#090705)" href="#works">
+          <div class="txt"><h3>موسیقی</h3><p>صداهایی از اعماق کویر و شهر خسته.</p><span class="more">گوش کنید ←</span></div>
+        </a>
+        <a class="cat" style="background-image:linear-gradient(135deg,#2b1c10,#0b0907)" href="#art">
+          <div class="txt"><h3>هنر</h3><p>تصویرهایی از آنچه نمی‌توان گفت.</p><span class="more">دیدن آثار ←</span></div>
+        </a>
+        <a class="cat" style="background-image:linear-gradient(135deg,#231a11,#080605)" href="#articles">
+          <div class="txt"><h3>مقالات</h3><p>اندیشه‌هایی برای بیدار ماندن و پرسیدن.</p><span class="more">مطالعه کنید ←</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote">
+      <div>
+        <b>پیاده‌وار بودن، انتخاب است</b>
+        <p>اما راست‌ترین راه زندگی.</p>
+        <em>Piadeh</em>
+      </div>
+    </section>
+
+    <!-- Poetry & Literature Section -->
+    <section class="section-block" id="poetry">
+      <div class="section-title">دفتر شعر و نوشته‌ها</div>
+      <div class="filter-bar">
+        <div class="tabs" id="poetryTabs">
+          <button class="tab active" data-filter="all">همه نوشته‌ها</button>
+          <button class="tab" data-filter="شعر سپید">شعر سپید</button>
+          <button class="tab" data-filter="غزل">غزل</button>
+          <button class="tab" data-filter="دل‌نوشته">دل‌نوشته</button>
+          <button class="tab" data-filter="saved">نشان‌شده‌ها ★</button>
+        </div>
+        <button class="btn sm ghost" onclick="openSubmitModal()">+ ثبت شعر یا دل‌نوشته</button>
+      </div>
+      <div class="lit-grid" id="poetryGrid"></div>
+    </section>
+
+    <!-- Music & Spoken Word Section -->
+    <section class="section-block" id="works">
+      <div class="section-title">آخرین آثار صوتی و دکلمه‌ها</div>
+      <div class="works" id="worksGrid"></div>
+    </section>
+
+    <!-- Visual Art Gallery Section -->
+    <section class="section-block" id="art">
+      <div class="section-title">گالری تصویر و هنر</div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="section-block" id="articles">
+      <div class="section-title">جستارها و مقالات ادبی</div>
+      <div class="articles-grid" id="articlesGrid"></div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" id="contact">
+      <div class="copy">
+        <h3>پیاده باش ...</h3>
+        <p>نه برای رسیدن، برای گفتن! ایمیل خود را برای دریافت تازه‌ترین شعرها و آثار ثبت کنید.</p>
+      </div>
+      <form class="form" id="newsletterForm">
+        <input id="newsletterEmail" type="email" required placeholder="ایمیل شما (مثلاً: poet@example.com)">
+        <button type="submit">عضویت</button>
+      </form>
+      <button class="btn ghost sm" onclick="openSubmitModal()">ارسال پیام / اثر ✍</button>
+    </section>
+
+    <div class="site-credit">
+      © <span id="yearNow"></span> PiadehArt — پیاده‌وار روایت رهایی | طراحی‌شده برای شاعران و نویسندگان
+    </div>
+  </main>
+
+  <!-- Sticky Audio Player -->
+  <div class="player-bar" id="playerBar" aria-live="polite">
+    <button class="btn primary sm" id="playerToggleBtn" onclick="togglePlayState()">❚❚</button>
+    <div class="player-info">
+      <strong id="playerTitle">عنوان اثر</strong>
+      <small id="playerMeta">Piadeh</small>
+    </div>
+    <div class="player-progress">
+      <span id="currentTime">00:00</span>
+      <input type="range" id="seekBar" min="0" max="100" value="0" aria-label="موقعیت پخش">
+      <span id="totalTime">03:45</span>
+    </div>
+    <button class="icon-btn" aria-label="بستن پخش‌کننده" onclick="closePlayer()">✕</button>
+  </div>
+
+  <!-- Fixed Bottom Navigation -->
+  <div class="bottom-nav-wrap">
+    <nav class="nav" aria-label="ناوبری پایین">
+      <a class="active" href="#home"><span>⌂</span>خانه</a>
+      <a href="#poetry"><span>✒</span>شعر</a>
+      <a href="#works"><span>♫</span>آثار</a>
+      <a href="#art"><span>▧</span>گالری</a>
+      <a href="#articles"><span>▤</span>مقالات</a>
+      <a href="#contact"><span>✉</span>ارتباط</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div class="drawer" id="drawer" onclick="closeDrawer()">
+  <aside class="drawer-panel" onclick="event.stopPropagation()">
+    <button class="btn ghost sm" onclick="closeDrawer()">بستن ×</button>
+    <h2 style="font-family:'Caveat',cursive;font-size:38px;color:#d0a05b;margin:18px 0 10px">PiadehArt</h2>
+    <a href="#home" onclick="closeDrawer()">خانه</a>
+    <a href="#poetry" onclick="closeDrawer()">دفتر شعر و نوشته‌ها</a>
+    <a href="#works" onclick="closeDrawer()">موسیقی و دکلمه‌ها</a>
+    <a href="#art" onclick="closeDrawer()">گالری هنر</a>
+    <a href="#articles" onclick="closeDrawer()">مقالات</a>
+    <a href="#contact" onclick="closeDrawer()">خبرنامه و تماس</a>
+    <button class="drawer-btn" onclick="closeDrawer();openYarChat()">💬 گفتگو با پیاده‌یار</button>
+    <button class="drawer-btn" onclick="closeDrawer();openSubmitModal()">✍ ارسال اثر جدید</button>
+  </aside>
+</div>
+
+<!-- Reader Modal (Poems & Articles) -->
+<div class="modal-backdrop" id="readerModal" onclick="closeModal('readerModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div>
+        <h3 id="readerTitle">عنوان اثر</h3>
+        <small id="readerSubtitle" style="color:var(--muted)"></small>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn sm ghost" onclick="changeFontSize(-2)" title="کوچک‌تر">آ-</button>
+        <button class="btn sm ghost" onclick="changeFontSize(2)" title="بزرگ‌تر">آ+</button>
+        <button class="icon-btn" onclick="closeModal('readerModal')" aria-label="بستن">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="reader-text" id="readerBody"></div>
+    </div>
+    <div class="modal-foot">
+      <div style="display:flex;gap:8px">
+        <button class="btn sm ghost" onclick="copyCurrentText()">📋 کپی متن</button>
+        <button class="btn sm ghost" onclick="shareCurrentText()">🔗 اشتراک‌گذاری</button>
+      </div>
+      <button class="btn sm primary" onclick="closeModal('readerModal')">بستن</button>
+    </div>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div class="modal-backdrop" id="searchModal" onclick="closeModal('searchModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3>جستجو در پیاده‌آرت</h3>
+      <button class="icon-btn" onclick="closeModal('searchModal')" aria-label="بستن">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="search" class="search-input" id="liveSearchInput" placeholder="نام شعر، مقاله، قطعه موسیقی یا واژه‌ای را بنویسید...">
+      <div id="searchResults"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Art Lightbox Modal -->
+<div class="modal-backdrop" id="artModal" onclick="closeModal('artModal')">
+  <div class="modal" onclick="event.stopPropagation()" style="max-width:640px">
+    <div class="modal-head">
+      <h3 id="artModalTitle">اثر هنری</h3>
+      <button class="icon-btn" onclick="closeModal('artModal')" aria-label="بستن">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center">
+      <img id="artModalImg" src="" alt="" style="max-width:100%;max-height:52vh;border-radius:12px;border:1px solid var(--line-soft)">
+      <p id="artModalDesc" style="color:var(--cream);margin-top:14px;text-align:right"></p>
+    </div>
+  </div>
+</div>
+
+<!-- PiadehYar Chat Modal -->
+<div class="modal-backdrop" id="yarModal" onclick="closeModal('yarModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3>PiadehYar · دستیار ادبی و شاعرانه</h3>
+      <button class="icon-btn" onclick="closeModal('yarModal')" aria-label="بستن">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="chat-box" id="yarChatBox">
+        <div class="msg bot">سلام مسافر پیاده. من «پیاده‌یار» هستم؛ برای پیدا کردن قافیه، الهام شعر، یا گفتگوی ادبی کنار توام. از چه بنویسیم؟</div>
+      </div>
+      <div class="chat-prompts">
+        <button class="prompt-chip" onclick="sendQuickPrompt('یک ایده برای شعر شب و تنهایی بده')">ایده شعر شب</button>
+        <button class="prompt-chip" onclick="sendQuickPrompt('قافیه برای واژه «باران» پیشنهاد بده')">قافیه برای باران</button>
+        <button class="prompt-chip" onclick="sendQuickPrompt('یک جمله کوتاه ادبی درباره رهایی بگو')">جمله درباره رهایی</button>
+      </div>
+      <form style="display:flex;gap:8px" id="yarForm">
+        <input class="search-input" style="margin:0" id="yarInput" placeholder="سوالت را از پیاده‌یار بپرس..." required>
+        <button class="btn primary" type="submit">ارسال</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Submit Work Modal -->
+<div class="modal-backdrop" id="submitModal" onclick="closeModal('submitModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3>ارسال اثر یا پیام به پیاده</h3>
+      <button class="icon-btn" onclick="closeModal('submitModal')" aria-label="بستن">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="submitWorkForm">
+        <div class="field">
+          <label>نام شاعر / نویسنده</label>
+          <input type="text" id="subAuthor" required placeholder="نام یا تخلص ادبی شما">
+        </div>
+        <div class="field">
+          <label>قالب اثر</label>
+          <select id="subCategory">
+            <option value="شعر سپید">شعر سپید</option>
+            <option value="غزل">غزل</option>
+            <option value="دل‌نوشته">دل‌نوشته</option>
+            <option value="مقاله">مقاله</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>عنوان اثر</label>
+          <input type="text" id="subTitle" required placeholder="عنوان نوشته">
+        </div>
+        <div class="field">
+          <label>متن اثر</label>
+          <textarea id="subBody" rows="5" required placeholder="واژه‌هایتان را اینجا بنویسید..."></textarea>
+        </div>
+        <button class="btn primary" type="submit" style="width:100%">ثبت و پیش‌نمایش در دفتر سایت</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/content.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
