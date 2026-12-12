@@ -42,16 +42,16 @@
       }
     ],
     tracks: [
-      { id:"t1", title:"دست مزن", artist:"Piadeh", img:"", audio:"assets/audio/dast-mazan.mp3" },
-      { id:"t2", title:"دوباره‌ها", artist:"Piadeh", img:"", audio:"assets/audio/dobareha.mp3" },
-      { id:"t3", title:"پاکت سیگار", artist:"Piadeh", img:"", audio:"assets/audio/paket-sigar.mp3" },
-      { id:"t4", title:"کبریت بی‌خطر", artist:"Piadeh", img:"", audio:"assets/audio/kebrit-bi-khatar.mp3" }
+      { id:"t1", title:"دست مزن", artist:"Piadeh", img:"assets/images/latest1.jpg", audio:"assets/audio/dast-mazan.mp3" },
+      { id:"t2", title:"دوباره‌ها", artist:"Piadeh", img:"assets/images/latest2.jpg", audio:"assets/audio/dobareha.mp3" },
+      { id:"t3", title:"پاکت سیگار", artist:"Piadeh", img:"assets/images/latest3.jpg", audio:"assets/audio/paket-sigar.mp3" },
+      { id:"t4", title:"کبریت بی‌خطر", artist:"Piadeh", img:"assets/images/latest4.jpg", audio:"assets/audio/kebrit-bi-khatar.mp3" }
     ],
     artworks: [
-      { id:"a1", title:"سایه در کویر", artist:"PiadehArt", img:"", desc:"طراحی مفهومی از تنهاییِ راه و استقامت در برابر سکوت." },
-      { id:"a2", title:"فانوس شبانه", artist:"PiadehArt", img:"", desc:"نوری کوچک در تاریکیِ ذهن جمعی؛ الهام‌گرفته از آلبوم دست مزن." },
-      { id:"a3", title:"جاده بی‌انتها", artist:"PiadehArt", img:"", desc:"نگاهی مینیمال به حرکت پیاده بدون مقصدِ تحمیلی." },
-      { id:"a4", title:"خطوط بیداری", artist:"PiadehArt", img:"", desc:"تلفیق خط، سایه و بافت کاغذهای قدیمی." }
+      { id:"a1", title:"سایه در کویر", artist:"PiadehArt", img:"assets/images/cat1.jpg", desc:"طراحی مفهومی از تنهاییِ راه و استقامت در برابر سکوت." },
+      { id:"a2", title:"فانوس شبانه", artist:"PiadehArt", img:"assets/images/cat2.jpg", desc:"نوری کوچک در تاریکیِ ذهن جمعی؛ الهام‌گرفته از آلبوم دست مزن." },
+      { id:"a3", title:"جاده بی‌انتها", artist:"PiadehArt", img:"assets/images/cat3.jpg", desc:"نگاهی مینیمال به حرکت پیاده بدون مقصدِ تحمیلی." },
+      { id:"a4", title:"خطوط بیداری", artist:"PiadehArt", img:"assets/images/cat4.jpg", desc:"تلفیق خط، سایه و بافت کاغذهای قدیمی." }
     ],
     articles: [
       {
