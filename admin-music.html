@@ -1,1 +1,110 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090807"><title>مدیریت موسیقی | PiadehArt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090807;color:#eee2cb;font-family:Tahoma,Arial,sans-serif;padding:18px}
+main{max-width:680px;margin:25px auto;background:#15110c;border:1px solid #73532d;border-radius:18px;padding:22px}
+h1{color:#d7ad6d;font-size:23px}p{color:#b7a58b;line-height:1.9}.field{margin:14px 0}
+label{display:block;margin-bottom:7px;color:#d7ad6d}input,button{width:100%;padding:13px;border-radius:9px;border:1px solid #59452e;background:#080706;color:#fff;font-size:15px}
+button{background:#a87531;border:0;color:#120d07;font-weight:bold;margin-top:12px;cursor:pointer}
+button.secondary{background:#292016;color:#e9d8bd;border:1px solid #59452e}
+small{color:#b7a58b}.hidden{display:none}.item{padding:13px;border:1px solid #463522;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
+#status{padding:10px;border-radius:8px;background:#211a11;margin:12px 0;white-space:pre-wrap}
+</style>
+</head>
+<body><main>
+<h1>PiadehArt · پنل مدیریت موسیقی</h1>
+<p>ورود مدیر، بارگذاری فایل صوتی و کاور و انتشار قطعه در سایت.</p>
+<div id="status">در حال آماده‌سازی…</div>
+<section id="login">
+<div class="field"><label>ایمیل مدیر</label><input id="email" type="email" autocomplete="username" value="Piadehart@gmail.com"></div>
+<div class="field"><label>رمز عبور</label><input id="password" type="password" autocomplete="current-password"></div>
+<button id="loginBtn">ورود امن</button>
+</section>
+<section id="dashboard" class="hidden">
+<p id="who"></p><button id="logoutBtn" class="secondary">خروج از حساب</button>
+<hr style="border-color:#463522;margin:22px 0">
+<h2>افزودن قطعهٔ موسیقی</h2>
+<div class="field"><label>عنوان قطعه</label><input id="title" maxlength="160" placeholder="نام آهنگ"></div>
+<div class="field"><label>نام هنرمند</label><input id="artist" maxlength="120" value="Piadeh"></div>
+<div class="field"><label>فایل MP3 (حداکثر ۱۰۰ مگابایت)</label><input id="audio" type="file" accept="audio/mpeg,audio/mp3,audio/*"></div>
+<div class="field"><label>تصویر کاور (اختیاری، حداکثر ۱۰ مگابایت)</label><input id="cover" type="file" accept="image/jpeg,image/png,image/webp"></div>
+<button id="uploadBtn">بارگذاری و انتشار</button>
+<h2 style="margin-top:30px">قطعه‌های منتشرشده</h2><div id="tracks"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-config.js"></script>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const status=m=>$('status').textContent=m;
+ if(!window.supabase || !window.PIADEHART_SUPABASE_URL || window.PIADEHART_SUPABASE_KEY.includes('PASTE_')){
+   status('تنظیم اتصال کامل نشده است. فایل assets/js/supabase-config.js را با کلید Publishable پروژه تکمیل کنید.'); return;
+ }
+ const db=window.supabase.createClient(window.PIADEHART_SUPABASE_URL,window.PIADEHART_SUPABASE_KEY);
+ const allowed='piadehart@gmail.com';
+ function safeName(s){return s.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,90)||'file'}
+ async function refresh(){
+   const {data,error}=await db.from('tracks').select('*').order('created_at',{ascending:false});
+   if(error){status('خطا در دریافت فهرست: '+error.message);return}
+   $('tracks').innerHTML='';
+   (data||[]).forEach(t=>{
+     const d=document.createElement('div');d.className='item';
+     const title=document.createElement('strong');title.textContent=t.title+' — '+t.artist;
+     const link=document.createElement('a');link.href=t.audio_url;link.textContent=' پخش فایل';link.target='_blank';link.rel='noopener';
+     const del=document.createElement('button');del.className='secondary';del.textContent='حذف قطعه';del.onclick=()=>removeTrack(t);
+     d.append(title,document.createElement('br'),link,del);$('tracks').append(d);
+   });
+ }
+ async function sessionChanged(){
+   const {data}=await db.auth.getSession();const u=data.session?.user;
+   const ok=u && (u.email||'').toLowerCase()===allowed;
+   $('login').classList.toggle('hidden',!!ok);$('dashboard').classList.toggle('hidden',!ok);
+   if(ok){$('who').textContent='وارد شده‌اید: '+u.email;status('ورود موفق؛ پنل آماده است.');await refresh()}
+   else status('برای مدیریت، با حساب مدیر وارد شوید.');
+ }
+ $('loginBtn').onclick=async()=>{
+   status('در حال ورود…');
+   const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+   if(error){status('ورود ناموفق: '+error.message);return} await sessionChanged();
+ };
+ $('logoutBtn').onclick=async()=>{await db.auth.signOut();await sessionChanged()};
+ $('uploadBtn').onclick=async()=>{
+   const title=$('title').value.trim(),audio=$('audio').files[0],cover=$('cover').files[0],artist=$('artist').value.trim()||'Piadeh';
+   if(!title||!audio){status('عنوان قطعه و فایل صوتی الزامی است.');return}
+   if(audio.size>100*1024*1024){status('حجم فایل صوتی بیش از ۱۰۰ مگابایت است.');return}
+   if(cover && cover.size>10*1024*1024){status('حجم کاور بیش از ۱۰ مگابایت است.');return}
+   status('در حال بارگذاری فایل‌ها…');$('uploadBtn').disabled=true;
+   try{
+     const id=crypto.randomUUID(),audioPath=id+'/'+Date.now()+'-'+safeName(audio.name);
+     let r=await db.storage.from('music-audio').upload(audioPath,audio,{upsert:false,contentType:audio.type||'audio/mpeg'});
+     if(r.error) throw r.error;
+     const audioUrl=db.storage.from('music-audio').getPublicUrl(audioPath).data.publicUrl;
+     let coverUrl=null;
+     if(cover){
+       const coverPath=id+'/'+Date.now()+'-'+safeName(cover.name);
+       r=await db.storage.from('music-covers').upload(coverPath,cover,{upsert:false,contentType:cover.type});
+       if(r.error) throw r.error;
+       coverUrl=db.storage.from('music-covers').getPublicUrl(coverPath).data.publicUrl;
+     }
+     const {error}=await db.from('tracks').insert({title,artist,audio_url:audioUrl,cover_url:coverUrl,published:true});
+     if(error) throw error;
+     $('title').value='';$('audio').value='';$('cover').value='';
+     status('قطعه با موفقیت منتشر شد.');await refresh();
+   }catch(e){status('بارگذاری کامل نشد: '+(e.message||String(e)))}
+   finally{$('uploadBtn').disabled=false}
+ };
+ async function removeTrack(t){
+   if(!confirm('این قطعه از فهرست سایت حذف شود؟'))return;
+   const {error}=await db.from('tracks').delete().eq('id',t.id);
+   if(error){status('حذف ناموفق: '+error.message);return}
+   status('قطعه از فهرست حذف شد. برای پاک‌کردن فایل‌های ذخیره‌شده نیز باید از Storage اقدام شود.');await refresh();
+ }
+ db.auth.onAuthStateChange(()=>{setTimeout(sessionChanged,0)});
+ sessionChanged();
+})();
+</script></body></html>
 
